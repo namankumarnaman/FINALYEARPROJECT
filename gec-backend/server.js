@@ -52,7 +52,7 @@ app.get('/', (req, res) => {
 // -----------------------------------------------------------------------------
 const Principal = require('./models/Principal');
 
-mongoose.connect(process.env.MONGO_URI)
+mongoose.connect(mongodb+srv://namankumarnaman3_db_user:<Naman2026>@cluster01.ttfu2vn.mongodb.net/?appName=Cluster01)
   .then(async () => {
       console.log("MongoDB connected successfully.");
       
