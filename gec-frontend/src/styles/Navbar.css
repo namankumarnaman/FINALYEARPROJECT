@@ -1,0 +1,313 @@
+:root {
+    --primary-blue: #003366;
+    --nav-blue: #002244;
+    --bihar-accent: #d35400;
+    --gold-accent: #f39c12;
+    --text-dark: #333333;
+    --white: #ffffff;
+    --light-bg: #f5f7fa;
+    --border-color: #eaeaea;
+    --transition: all 0.3s ease;
+}
+
+/* --- 1. MAIN HEADER --- */
+.main-header {
+    background-color: var(--white);
+    padding: 15px 5%;
+    border-bottom: 4px solid var(--bihar-accent);
+}
+
+.header-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.college-logo {
+    height: 75px;
+    width: auto;
+    object-fit: contain;
+}
+
+.uni-logo {
+    height: 70px;
+    width: auto;
+    object-fit: contain;
+}
+
+.uni-text {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--primary-blue);
+    margin-top: 5px;
+}
+
+.title-box {
+    text-align: center;
+    flex-grow: 1;
+}
+
+.college-name {
+    color: var(--primary-blue);
+    font-size: 1.65rem;
+    margin: 0;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.dept-text {
+    font-size: 0.85rem;
+    color: var(--text-dark);
+    margin: 8px 0 4px 0;
+    font-weight: 600;
+}
+
+.govt-bihar {
+    font-size: 0.85rem;
+    color: var(--bihar-accent);
+    font-weight: 700;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+/* --- 2. NAVIGATION BAR --- */
+.home-nav {
+    background-color: var(--nav-blue);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.nav-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.mobile-menu-btn {
+    display: none;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links>li {
+    position: relative;
+}
+
+.nav-links a,
+.dropdown-trigger {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 18px 14px;
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 550;
+    font-size: 0.85rem;
+    transition: var(--transition);
+}
+
+.dropdown-trigger {
+    cursor: default;
+}
+
+.nav-links a:hover,
+.dropdown-trigger:hover {
+    color: var(--gold-accent);
+}
+
+.nav-links a.active,
+.dropdown-trigger.active {
+    color: var(--gold-accent);
+    position: relative;
+}
+
+.nav-links a.active::after,
+.dropdown-trigger.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: var(--gold-accent);
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: var(--white);
+    min-width: 220px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    border-radius: 0 0 6px 6px;
+    border-top: 3px solid var(--bihar-accent);
+    overflow: hidden;
+    z-index: 1001;
+}
+
+.dropdown-content a {
+    color: var(--text-dark);
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border-color);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.dropdown-content a:hover {
+    background-color: var(--light-bg);
+    color: var(--primary-blue);
+    padding-left: 25px;
+}
+
+@media (min-width: 769px) {
+    .dropdown:hover .dropdown-content {
+        display: block;
+        animation: fadeInDown 0.3s ease;
+    }
+}
+
+.nav-login-btn {
+    margin-left: 15px;
+}
+
+.btn-login-cta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--bihar-accent), #e67e22);
+    color: var(--white);
+    font-weight: 600;
+    font-size: 0.90rem;
+    padding: 10px 22px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(211, 84, 0, 0.3);
+}
+
+.btn-login-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(211, 84, 0, 0.5);
+}
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- RESPONSIVE MOBILE FIXES --- */
+@media (max-width: 768px) {
+    .header-content {
+        flex-wrap: nowrap !important;
+        justify-content: space-between;
+        align-items: center;
+        gap: 5px;
+        padding: 5px 0;
+    }
+
+    .college-logo, .uni-logo { height: 38px; }
+
+    .title-box {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: auto;
+        margin-top: 0;
+        flex-grow: 1;
+    }
+
+    .college-name {
+        font-size: 0.75rem;
+        line-height: 1.2;
+        text-align: center;
+    }
+
+    .dept-text {
+        display: block;
+        font-size: 0.55rem;
+        margin: 2px 0;
+        line-height: 1.1;
+        text-align: center;
+    }
+
+    .govt-bihar { display: block; font-size: 0.6rem; margin: 0; }
+    .uni-text { display: none; }
+
+    /* Right Aligned Mobile Menu Button */
+    .mobile-menu-btn {
+        display: block;
+        background: transparent;
+        border: none;
+        padding: 12px 20px;
+        cursor: pointer;
+        outline: none;
+        margin-left: auto; /* IMPORTANT: Ye line button ko right me fix karegi */
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background-color: var(--nav-blue);
+        padding-bottom: 20px;
+    }
+
+    .nav-links.active { display: flex; }
+
+    .nav-links>li {
+        width: 100%;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-links a, .dropdown-trigger {
+        justify-content: center;
+        padding: 12px 20px;
+        width: 100%;
+        color: white;
+        box-sizing: border-box;
+    }
+
+    .dropdown-content {
+        position: static;
+        box-shadow: none;
+        background-color: rgba(0, 0, 0, 0.2);
+        border-top: none;
+    }
+
+    .dropdown.mobile-open .dropdown-content { display: block; }
+
+    .dropdown-content a {
+        color: #ddd;
+        border: none;
+        padding: 12px;
+        text-align: center;
+    }
+
+    .nav-login-btn {
+        margin: 15px 0 0 0;
+        display: flex;
+        justify-content: center;
+        width: 100%;
+    }
+}

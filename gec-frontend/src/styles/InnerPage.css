@@ -1,0 +1,169 @@
+/* =========================================================
+   COMMON INNER PAGE LAYOUT (About Us, Academics, etc.)
+========================================================= */
+
+/* --- Breadcrumb --- */
+.breadcrumb-container {
+    background-color: var(--white, #ffffff);
+    border-bottom: 1px solid var(--border-color, #eaeaea);
+    padding: 12px 5%;
+}
+
+.breadcrumb-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: var(--text-light, #666);
+}
+
+.breadcrumb-link {
+    text-decoration: none;
+    color: var(--primary-blue, #003366);
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.breadcrumb-link:hover { color: var(--bihar-accent, #d35400); }
+
+/* --- Layout Grid --- */
+.inner-page-section {
+    padding: 40px 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+    min-height: 80vh;
+}
+
+.inner-layout-grid {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 40px;
+}
+
+/* --- Left Sidebar --- */
+.page-sidebar {
+    background: var(--white, #fff);
+    border: 1px solid var(--border-color, #e0e0e0);
+    border-radius: 6px;
+    overflow: hidden;
+    height: fit-content;
+    position: sticky;
+    top: 100px; /* Sticky scroll */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+}
+
+.sidebar-header {
+    background: var(--primary-blue, #003366);
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--border-color, #e0e0e0);
+}
+
+.sidebar-header h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: var(--gold-accent, #f39c12);
+    font-weight: 700;
+    gap: 8px;
+    display: flex;
+    align-items: center; 
+    justify-content: center;   
+}
+
+.sidebar-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-menu li {
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.sidebar-menu li:last-child {
+    border-bottom: none;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 20px;
+    color: var(--primary-blue, #003366);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.sidebar-link:hover {
+    background-color: #f8faff;
+    padding-left: 25px;
+    color: var(--bihar-accent, #d35400);
+}
+
+.sidebar-link.active {
+    background-color: var(--primary-blue, #003366);
+    color: var(--white, #fff);
+    font-weight: 600;
+    border-left: 4px solid var(--gold-accent, #f39c12);
+}
+
+/* --- Right Main Content --- */
+.page-main-content {
+    background: var(--white, #fff);
+    padding: 40px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color, #eaeaea);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+}
+
+.page-title {
+    color: var(--primary-blue, #003366);
+    font-size: 2.0rem;
+    font-weight: 800;
+    margin: 0 0 15px 0;
+}
+
+.title-underline {
+    width: 60px;
+    height: 4px;
+    background-color: var(--bihar-accent, #d35400);
+    border-radius: 2px;
+    margin-bottom: 30px;
+}
+
+/* Content Text Styling */
+.content-text p {
+    font-size: 1.0rem;
+    color: var(--text-dark, #333);
+    line-height: 1.8;
+    margin-bottom: 15px;
+    text-align: justify;
+}
+
+.content-text ul {
+    margin-left: 20px;
+    margin-bottom: 20px;
+}
+
+.content-text li {
+    font-size: 1.0rem;
+    line-height: 1.8;
+    margin-bottom: 10px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .inner-layout-grid {
+        grid-template-columns: 1fr; /* Mobile me ek ke niche ek */
+    }
+    .page-sidebar {
+        position: static;
+        margin-bottom: 20px;
+    }
+    .page-main-content {
+        padding: 20px;
+    }
+}

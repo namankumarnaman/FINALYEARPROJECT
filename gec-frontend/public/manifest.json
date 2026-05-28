@@ -1,0 +1,9 @@
+{
+  "short_name": "Gec Sheohar",
+  "name": "Official Management System for Government Engineering College Sheohar",
+  "icons": [],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#000000",
+  "background_color": "#ffffff"
+}
