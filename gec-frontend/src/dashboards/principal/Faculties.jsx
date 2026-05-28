@@ -14,6 +14,8 @@ const getDefaultPassword = (role) => {
         case 'academic_incharge': return 'Academic@123';
         case 'hostel': return 'Hostel@123';
         // 'Staff@123' removed as it is not needed
+        default:
+        break;
     }
 };
 
